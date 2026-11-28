@@ -18,12 +18,11 @@ export const Settings = () => {
     const [{ viewMode, position, margin, url, size, opacity }, setGlobalState, stateContext] = useGlobalState();
 
     useEffect(() => {
+        // Opening the menu only makes an already-open PiP visible again;
+        // it never opens a closed one. That requires the "Open" button.
         setGlobalState(state => ({
             ...state,
-            visible: true,
-            viewMode: state.viewMode == ViewMode.Closed
-                ? ViewMode.Picture
-                : state.viewMode
+            visible: true
         }));
     }, []);
 

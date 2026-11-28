@@ -1,6 +1,6 @@
 {
   "name": "decky-pip",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A plugin for viewing you favorite streams in-game",
   "type": "module",
   "scripts": {
