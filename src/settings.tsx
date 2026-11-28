@@ -15,7 +15,7 @@ import { useGlobalState } from "./globalState";
 import { UrlModalWithState } from "./urlModal";
 
 export const Settings = () => {
-    const [{ viewMode, position, margin, url, size }, setGlobalState, stateContext] = useGlobalState();
+    const [{ viewMode, position, margin, url, size, opacity }, setGlobalState, stateContext] = useGlobalState();
 
     useEffect(() => {
         setGlobalState(state => ({
@@ -80,6 +80,24 @@ export const Settings = () => {
                                     : ViewMode.Picture
                             }))
                         }} />
+                </PanelSectionRow>
+            </>}
+            {viewMode != ViewMode.Closed && <>
+                <PanelSectionRow>
+                    <SliderField
+                        label='Opacity'
+                        value={opacity}
+                        onChange={opacity =>
+                            setGlobalState(state => ({
+                                ...state,
+                                opacity,
+                                visible: true
+                            }))}
+                        min={20}
+                        max={100}
+                        step={10}
+                        showValue={true}
+                        valueSuffix='%' />
                 </PanelSectionRow>
             </>}
             {viewMode == ViewMode.Picture && <>

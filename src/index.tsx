@@ -18,12 +18,13 @@ export default definePlugin(() => {
             position: Position.TopRight,
             margin: 30,
             size: 1,
+            opacity: 100,
             url: "https://netflix.com"
         },
         JSON.parse(localStorage.getItem('pip') ?? '{}')));
 
-    state.watch(({ position, margin, size, url }) =>
-        localStorage.setItem('pip', JSON.stringify({ position, margin, size, url })));
+    state.watch(({ position, margin, size, opacity, url }) =>
+        localStorage.setItem('pip', JSON.stringify({ position, margin, size, opacity, url })));
 
     routerHook.addGlobalComponent("PictureInPicture", () => {
         return <GlobalContext.Provider value={state}>

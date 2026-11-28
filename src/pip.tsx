@@ -1,3 +1,4 @@
+import { callable } from "@decky/api";
 import {
     Router,
     WindowRouter,
@@ -11,8 +12,11 @@ import { intersectRectangles } from "./geometry";
 import { UIComposition, useUIComposition } from "./useUIComposition";
 import { PICTURE_HEIGHT, PICTURE_WIDTH, Position, SCREEN_HEIGHT, SCREEN_WIDTH, ViewMode } from "./util";
 
+const setPipOpacity = callable<[opacity: number, url: string], void>("set_opacity");
+
 interface BrowserProps {
     url: string
+    opacity: number
     visible: boolean
     x: number
     y: number
@@ -20,7 +24,7 @@ interface BrowserProps {
     height: number
 }
 
-const Browser = ({ url, visible, x, y, width, height }: BrowserProps) => {
+const Browser = ({ url, opacity, visible, x, y, width, height }: BrowserProps) => {
     useUIComposition(UIComposition.Notification);
 
     const [{ browser, view }] = useState<{ browser: any, view: any }>(() => {
@@ -49,7 +53,15 @@ const Browser = ({ url, visible, x, y, width, height }: BrowserProps) => {
     }, [x, y, width, height]);
 
     useEffect(() => {
-        return () => view.Destroy();
+        setPipOpacity(opacity, url).catch(e => console.warn("PiP: unable to set opacity", e));
+    }, [opacity, url]);
+
+    useEffect(() => {
+        return () => {
+            view.Destroy();
+            // make sure nothing keeps dimming a page once the viewer is gone
+            setPipOpacity(100, "").catch(() => { });
+        };
     }, []);
 
     return null;
@@ -119,7 +131,7 @@ const useDeckComponentBounds = () => {
 
 export const Pip = () => {
     const { nav, qam, virtualKeyboard } = useDeckComponentBounds();
-    const [{ viewMode, position, size, url, visible, ...settings }] = useGlobalState();
+    const [{ viewMode, position, size, url, visible, opacity, ...settings }] = useGlobalState();
 
     const pictureWidth = PICTURE_WIDTH * size;
     const pictureHeight = PICTURE_HEIGHT * size;
@@ -217,6 +229,7 @@ export const Pip = () => {
 
     return <Browser
         url={url}
+        opacity={opacity}
         visible={visible}
         {...bounds} />;
 }
